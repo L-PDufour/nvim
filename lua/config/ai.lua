@@ -10,7 +10,7 @@
 --                buffer; shows a diff, g2 accepts, g3 reverts.
 --  • <Leader>ao  opencode (acp) — the `opencode` CLI as an ACP agent for
 --                repo-level/multi-file work; model and auth come from
---                opencode's own config (`opencode auth login`, in nixcfg).
+--                opencode's own config (`opencode auth login`, in nixos-work).
 --                ACP can't render an agent's plan or use a Neovim terminal,
 --                which is why it is the "big job" door, not the default.
 --
@@ -65,7 +65,8 @@ codecompanion.setup({
 				{
 					role = "user",
 					content = function(context)
-						local code = require("codecompanion.helpers.code").get_code(context.start_line, context.end_line)
+						local code =
+							require("codecompanion.helpers.code").get_code(context.start_line, context.end_line)
 						return "I want to understand this "
 							.. context.filetype
 							.. " code:\n\n```"
@@ -93,7 +94,8 @@ codecompanion.setup({
 				{
 					role = "user",
 					content = function(context)
-						local code = require("codecompanion.helpers.code").get_code(context.start_line, context.end_line)
+						local code =
+							require("codecompanion.helpers.code").get_code(context.start_line, context.end_line)
 						return "Explain this "
 							.. context.filetype
 							.. " code:\n\n```"

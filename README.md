@@ -1,7 +1,7 @@
 # nvim
 
-Neovim with the binary, plugins, LSPs, formatters and debug adapters
-managed by Nix, and the Lua config loaded **live** from `~/.config/nvim`.
+Neovim with the nightly binary and tree-sitter grammars supplied by Nix and the
+Lua config + plugins loaded **live** from `~/.config/nvim`.
 
 ## Setup
 
@@ -11,8 +11,7 @@ Clone this repo to the standard config location:
 git clone https://github.com/L-PDufour/nvim ~/.config/nvim
 ```
 
-That's it. The Nix-built `nvim` (installed via the `nvim` flake input in
-[nixcfg](https://github.com/L-PDufour/nixcfg)) looks for
+That's it. The Nix-built `nvim` (installed via `nixos-work`) looks for
 `stdpath("config")/init.lua` at startup and loads it directly — edit any
 file under `~/.config/nvim`, restart nvim, done. No rebuild, no flake
 update, and the checkout is a plain git repo you commit to like any
@@ -20,14 +19,18 @@ dotfiles.
 
 ## What Nix still owns
 
-Everything except the Lua files — declared in `lib/default.nix`:
+Only the **binary** and the **tree-sitter plugin + parsers**
+(`nvim-treesitter.withAllGrammars`), plus the minimal wrapper in
+`lib/default.nix` for the flake outputs. Everything else lives in this repo:
 
-- **plugins** (`mkNeovimPlugins`): add/remove plugins here, then rebuild
-  the system (or `nix flake update nvim` in nixcfg first if the change is
-  already pushed)
-- **tools on `nvim`'s PATH** (`mkExtraPackages`): formatters, linters,
-  debug adapters, editor-adjacent LSPs
-- **the binary itself** and its wrapper flags
+- **plugins** — declared in `lua/plugins.lua` and installed natively with
+  Neovim 0.12's built-in `vim.pack`. `nvim-pack-lock.json` pins revisions;
+  add/remove entries then restart nvim (lockfile updates automatically), and
+  run `:lua vim.pack.update()` to bump plugins.
+- **tools** (LSPs, formatters, linters, debug adapters, `jq`/`curl`/`pandoc`)
+  must be on `PATH` from the system or a project devShell. The config skips
+  missing binaries instead of erroring.
+- **Lua config** — loaded live from this checkout.
 
 ## Package outputs
 
@@ -70,7 +73,7 @@ CodeCompanion provides one chat-buffer UI with two backends
   `deepseek-reasoner` from the chat buffer when you want visible reasoning.
 - **opencode (acp)** — CodeCompanion drives the `opencode` CLI over the
   Agent Client Protocol for repo-level questions and multi-file work.
-  opencode is installed and configured for DeepSeek in nixcfg
+  opencode is installed and configured for DeepSeek in nixos-work
   (`modules/home/ai.nix`); authenticate once with `opencode auth login`.
 
 Keymaps: `<leader>ac` chat toggle, `<leader>ao` chat with the opencode
@@ -81,8 +84,7 @@ starts a socratic tutor session and `<leader>ae` an in-depth explanation
 ## Trying fennel later
 
 Because the config is loaded live, adding [Fennel](https://fennel-lang.org/)
-needs exactly one Nix change: uncomment `hotpot-nvim` in
-`mkNeovimPlugins` (`lib/default.nix`) and rebuild once. After that,
+needs one entry in `lua/plugins.lua` (hotpot-nvim) and a restart. After that,
 bootstrap it at the top of `init.lua`:
 
 ```lua
@@ -91,5 +93,5 @@ require("hotpot")
 
 and any `fnl/**/*.fnl` file in this repo becomes `require`-able —
 hotpot compiles Fennel to Lua on the fly and caches the result, so
-iteration stays instant with no further Nix involvement. (Alternative:
-`nfnl`, which compiles `.fnl` to committed `.lua` files on save instead.)
+iteration stays instant. (Alternative: `nfnl`, which compiles `.fnl` to
+committed `.lua` files on save instead.)

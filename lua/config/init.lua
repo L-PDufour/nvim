@@ -1,19 +1,16 @@
 -- init.lua - Bootstrap configuration
--- Assumes plugins are managed by Nix
+-- Plugins are installed natively with vim.pack
 
 -- Set leader keys early
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Plugin bootstrap. On the Nix-wrapped install the plugins are already on the
--- runtimepath and the wrapper sets vim.g.nix_managed, so vim.pack is skipped.
--- Everywhere else (e.g. OpenBSD) vim.pack installs them from nvim-pack-lock.json.
-if not vim.g.nix_managed then
+-- Plugin bootstrap: vim.pack installs/loads the plugins pinned in
+-- nvim-pack-lock.json. Nix only supplies the binary and tree-sitter grammars.
+if not require("plugins").setup() then
 	-- If the download failed, the modules below cannot load anyway; the
 	-- notification from plugins.setup holds the actual error.
-	if not require("plugins").setup() then
-		return
-	end
+	return
 end
 
 -- Create global config table for sharing data between modules

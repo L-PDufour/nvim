@@ -18,9 +18,8 @@ cmp.setup({
 	appearance = {
 		nerd_font_variant = "mono",
 	},
-	-- No prebuilt fuzzy library for OpenBSD, and building it needs a Rust
-	-- toolchain: use the pure-Lua matcher everywhere so behaviour is identical
-	-- on Nix and non-Nix installs.
+	-- Building the native fuzzy library needs a Rust toolchain: use the
+	-- pure-Lua matcher everywhere so behaviour is identical on all installs.
 	fuzzy = { implementation = "lua" },
 	completion = {
 		documentation = {

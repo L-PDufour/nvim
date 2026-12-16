@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "base16-nvim": {
+      "rev": "9c56a279357d39b8d2f07089d925ee9914572ba5",
+      "src": "https://github.com/RRethy/base16-nvim"
+    },
     "blink-cmp-conventional-commits": {
       "rev": "28f46593ef5e03ba7525bdf6075be0c56c6ceb55",
       "src": "https://github.com/disrupted/blink-cmp-conventional-commits"
@@ -61,6 +65,10 @@
       "rev": "cfa2d58f4537aca6ca83e2de1a0d9f1491121264",
       "src": "https://github.com/mfussenegger/nvim-dap"
     },
+    "nvim-dap-disasm": {
+      "rev": "b1a19c057e9c16921159dc68d6c0d8810c8f474c",
+      "src": "https://codeberg.org/Jorenar/nvim-dap-disasm"
+    },
     "nvim-dap-go": {
       "rev": "b4421153ead5d726603b02743ea40cf26a51ed5f",
       "src": "https://github.com/leoluz/nvim-dap-go"
@@ -84,6 +92,14 @@
     "nvim-treesitter": {
       "rev": "a2f694478be07f89c2d03cc17858a8745a400c4b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "nvim-treesitter-context": {
+      "rev": "020b45f4e7ae427bbd1f2379079c13b34319fd3b",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-context"
+    },
+    "nvim-treesitter-textobjects": {
+      "rev": "5c7b0263797dfd1bd6202f2b219f3b53a80b2187",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
     },
     "orgmode": {
       "rev": "61274cfda2cb5878f5587d4fab0429ec356d4ec8",

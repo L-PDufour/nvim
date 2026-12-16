@@ -9,8 +9,8 @@ local dap = require("dap")
 -- ============================================================================
 -- JavaScript / TypeScript (vscode-js-debug)
 -- ============================================================================
--- Only register adapters when the adapter binary exists: on a non-Nix install
--- (OpenBSD) js-debug may not be installed, and launching would fail anyway.
+-- Only register adapters when the adapter binary exists: js-debug may not be
+-- installed, and launching would fail anyway.
 if vim.fn.executable("js-debug") == 1 then
 	local js_debug_adapter = {
 		type = "server",
@@ -30,7 +30,7 @@ if vim.fn.executable("js-debug") == 1 then
 end
 
 -- ============================================================================
--- C / C++ (LLVM's lldb-dap, provided by the `lldb` Nix package)
+-- C / C++ (LLVM's lldb-dap)
 -- ============================================================================
 if vim.fn.executable("lldb-dap") == 1 then
 	dap.adapters.lldb = {
@@ -112,8 +112,7 @@ if has_disasm then
 		dapview = { keymap = "D", label = "Disassembly", short_label = "󰒓" },
 	})
 else
-	-- until `nix flake update nvim` installs nvim-dap-disasm
-	vim.notify_once("nvim-dap-disasm is not installed yet; rebuild nvim in nixcfg", vim.log.levels.INFO)
+	vim.notify_once("nvim-dap-disasm is not installed; check nvim-pack-lock.json", vim.log.levels.INFO)
 end
 
 -- With the dap-view integration, dap-disasm disables its own winbar (the one

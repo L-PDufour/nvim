@@ -259,7 +259,7 @@ map("n", "<leader>de", "<Cmd>DapViewHover<CR>", { desc = "Debug: Hover value" })
 map("v", "<leader>de", ":DapViewHover<CR>", { desc = "Debug: Hover selection" })
 map("n", "<leader>dw", "<Cmd>DapViewWatch<CR>", { desc = "Debug: Watch value" })
 map("v", "<leader>dw", ":DapViewWatch<CR>", { desc = "Debug: Watch selection" })
--- The disassembly section only exists once nvim-dap-disasm is in the store
+-- The disassembly section only exists once nvim-dap-disasm is loaded
 -- (see config/dap.lua); don't map a jump to an unknown view until then.
 if pcall(require, "dap-disasm") then
 	map("n", "<leader>dx", "<Cmd>DapViewJump disassembly<CR>", { desc = "Debug: Disassembly" })

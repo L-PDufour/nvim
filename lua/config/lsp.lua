@@ -1,8 +1,8 @@
--- Servers whose executable may not exist on a non-Nix install (project
--- toolchains, OpenBSD ports). Attaching to a missing command only produces
--- spawn errors, so skip those servers up front. html/cssls resolve their
--- command lazily and fall back to project-local node_modules/.bin, so they are
--- left enabled unconditionally.
+-- Servers whose executable may not be installed (project toolchains, system
+-- packages). Attaching to a missing command only produces spawn errors, so
+-- skip those servers up front. html/cssls resolve their command lazily and
+-- fall back to project-local node_modules/.bin, so they are left enabled
+-- unconditionally.
 local servers = {
 	"lua_ls",
 	"golangci_lint_ls",
@@ -86,9 +86,9 @@ local formatters_by_ft = {
 	templ = { "templ" },
 }
 
--- A non-Nix install (OpenBSD) may lack some of these binaries. Pruning them
--- here keeps format-on-save from erroring on every write; conform would
--- otherwise report "formatter not found".
+-- Some of these binaries may not be installed. Pruning them here keeps
+-- format-on-save from erroring on every write; conform would otherwise report
+-- "formatter not found".
 for ft, names in pairs(formatters_by_ft) do
 	local kept = {}
 	for _, name in ipairs(names) do
@@ -111,8 +111,8 @@ require("conform").setup({
 })
 
 -- Linting: JS/TS diagnostics come from the biome LSP, so nvim-lint only
--- covers python here. Skip linters whose binary is not installed (OpenBSD
--- ports may not ship ruff) instead of warning on every save.
+-- covers python here. Skip linters whose binary is not installed instead of
+-- warning on every save.
 local lint = require("lint")
 
 lint.linters_by_ft = {}

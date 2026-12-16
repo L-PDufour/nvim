@@ -1,6 +1,5 @@
 -- DevDocs: offline documentation browser (maskudo/devdocs.nvim).
--- jq, curl and pandoc come from the Nix wrapper on Linux and from ports on
--- OpenBSD.
+-- jq, curl and pandoc must be on PATH.
 require("devdocs").setup({
 	ensure_installed = {
 		"go",
