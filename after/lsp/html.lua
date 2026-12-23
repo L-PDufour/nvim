@@ -36,7 +36,6 @@ return {
 	end,
 	filetypes = { "html", "templ" },
 	root_markers = { "package.json", ".git" },
-	---@type lspconfig.settings.html
 	settings = {},
 	init_options = {
 		provideFormatter = true,

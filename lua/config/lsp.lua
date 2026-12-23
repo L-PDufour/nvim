@@ -52,17 +52,17 @@ Config.autocmd("BufWritePost", "*.go", function(ev)
 	local fname = vim.api.nvim_buf_get_name(ev.buf)
 	for _, client in ipairs(vim.lsp.get_clients({ name = "templ" })) do
 		client:notify("workspace/didChangeWatchedFiles", {
-			changes = { { uri = vim.uri_from_fname(fname), type = 2 } }, -- 2 = Changed
+			changes = { { uri = vim.uri.from_fname(fname), type = 2 } }, -- 2 = Changed
 		})
 	end
 end, "Notify templ LSP about Go file changes")
 vim.diagnostic.config({
-	signs = { priority = 9999, severity = { min = "WARN", max = "ERROR" } },
-	underline = { severity = { min = "HINT", max = "ERROR" } },
+	signs = { priority = 9999, severity = { min = vim.diagnostic.severity.WARN, max = vim.diagnostic.severity.ERROR } },
+	underline = { severity = { min = vim.diagnostic.severity.INFO, max = vim.diagnostic.severity.ERROR } },
 	virtual_lines = false,
 	virtual_text = {
 		current_line = true,
-		severity = { min = "ERROR", max = "ERROR" },
+		severity = { min = vim.diagnostic.severity.ERROR, max = vim.diagnostic.severity.ERROR },
 	},
 	update_in_insert = false,
 })
